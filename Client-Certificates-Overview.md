@@ -118,7 +118,7 @@ curl http://localhost:8000/api/client-certs/USER_ID/download/key \
 ### Main Documentation
 
 - **[Installation Guide](Installation)** — Setup, dependencies, deployment
-- **[DNS Providers](DNS-Providers)** — 22 providers, multi-account, domain alias
+- **[DNS Providers](DNS-Providers)** — supported providers, multi-account, domain alias
 - **[CA Providers](CA-Providers)** — Let's Encrypt, DigiCert, Private CA
 - **[Docker Guide](Docker)** — Docker builds, multi-platform, Compose
 - **[Testing Guide](Testing)** — Test framework, CI/CD, coverage

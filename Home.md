@@ -11,7 +11,7 @@ This wiki is the long-form companion to the [README](https://github.com/fabrizio
 
 ## Core configuration
 
-- **[DNS Providers](DNS-Providers)** — 23 providers with multi-account support, domain-alias CNAME delegation, and the credential format each plugin expects.
+- **[DNS Providers](DNS-Providers)** — DNS providers with multi-account support, domain-alias CNAME delegation, and the credential format each plugin expects.
 - **[CA Providers](CA-Providers)** — Let's Encrypt, DigiCert ACME (External Account Binding), Private CA with custom trust bundles.
 - **[Deploy Hooks](Deploy-Hooks)** — Shell-out hooks after issuance / renewal / revocation. The threat model is documented; you should read it before pasting commands.
 
