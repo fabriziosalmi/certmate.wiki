@@ -234,40 +234,41 @@ services:
 
 If you encounter version conflicts, use these specific versions:
 
-```txt
-certbot==4.1.1
-certbot-dns-cloudflare==4.1.1
-certbot-dns-route53==4.1.1
-certbot-dns-azure==2.6.1
-certbot-dns-google==4.1.1
-certbot-dns-powerdns==0.2.1
+The versions CertMate is built and tested against live in
+[`requirements.txt`](https://github.com/fabriziosalmi/certmate/blob/main/requirements.txt)
+in the application repository. Install from there rather than from a list typed
+into a wiki page:
+
+```bash
+pip install -r requirements.txt
 ```
 
-> Most DNS plugins require Certbot 4.1.1. The Azure plugin has independent versioning (2.6.1) and PowerDNS is a newer plugin (0.2.1).
+> This page used to pin the versions inline. It said `certbot==4.1.1` while the
+> application was pinned to `2.10.0`, and had done for months — so anyone
+> following it built an environment that did not match the application. A
+> version number written in two places is a version number that will disagree
+> with itself; `requirements.txt` is the one that the build, the tests and the
+> published image all use.
 
 ### Manual Dependency Installation
 
 If automatic installation fails, install DNS providers individually:
 
 ```bash
-# Core certbot
-pip install certbot==4.1.1
+# Everything CertMate needs, at the versions it is tested against
+pip install -r requirements.txt
 
-# Cloudflare
-pip install certbot-dns-cloudflare==4.1.1
+# The Cloudflare-only subset, for a smaller install
+pip install -r requirements-minimal.txt
 
-# AWS Route53
-pip install certbot-dns-route53==4.1.1 boto3==1.35.76
-
-# Azure DNS
-pip install certbot-dns-azure==2.6.1 azure-identity==1.19.0 azure-mgmt-dns==8.1.0
-
-# Google Cloud DNS
-pip install certbot-dns-google==4.1.1 google-cloud-dns==0.35.0
-
-# PowerDNS
-pip install certbot-dns-powerdns==0.2.1
+# Optional provider and storage sets are separate files in the repository root:
+#   requirements-extended.txt, requirements-aws.txt, requirements-azure.txt,
+#   requirements-gcp.txt, requirements-storage-all.txt
 ```
+
+To install a single plugin, take its pin from `requirements.txt` rather than
+from memory — the plugin versions are chosen to agree with the pinned certbot,
+and mixing lines produces an environment the project does not test.
 
 ### Validation Commands
 
