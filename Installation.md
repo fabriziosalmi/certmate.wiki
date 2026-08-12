@@ -6,7 +6,7 @@ This guide covers all methods of installing and deploying CertMate.
 
 ## Prerequisites
 
-- Python 3.9 or higher
+- Python 3.12 (six pinned packages require 3.10 or newer, and the image is built on 3.12)
 - pip (Python package manager)
 - Docker (optional, for containerized deployment)
 
