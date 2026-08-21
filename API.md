@@ -225,11 +225,11 @@ curl http://localhost:8000/api/client-certs/cert-001 \
 
 **Endpoint**: `GET /client-certs/<identifier>/download/<type>`
 
-Download certificate, private key, or CSR file.
+Download certificate, private key, CSR, or a PKCS#12 (.pfx) bundle.
 
 **Parameters**:
 - `identifier` - Certificate ID
-- `type` - File type: `crt`, `key`, or `csr`
+- `type` - File type: `crt`, `key`, `csr`, or `pfx` (encrypted PKCS#12 bundle of certificate + private key; requires the PFX password set in Settings → General, operator role)
 
 **Response** (200 OK):
 - Content-Type: `application/octet-stream`
@@ -251,6 +251,10 @@ curl http://localhost:8000/api/client-certs/cert-001/download/key \
 curl http://localhost:8000/api/client-certs/cert-001/download/csr \
  -H "Authorization: Bearer TOKEN" \
  -o request.csr
+
+# Download the PKCS#12 bundle (Windows / browser import)
+curl http://localhost:8000/api/client-certs/cert-001/download/pfx \
+  -H "Authorization: Bearer TOKEN" -o cert-001.pfx
 ```
 
 ---
