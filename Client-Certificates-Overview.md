@@ -245,8 +245,14 @@ See LICENSE file in the repository
 
 ## Version
 
-**Current Version**: 2.3.0
 **Status**: Production Ready
+
+This page does not carry a version number. It used to say "Current Version:
+2.3.0", which had been true of the client-certificate feature at some point
+and read, on a CertMate wiki, as the version of CertMate. The product was at
+2.33.0 by then. The version that matters to a caller is the API contract, sent
+on every response as `X-CertMate-API-Version` and reported by `/api/health`
+as `api_contract_version`.
 
 ---
 

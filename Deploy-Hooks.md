@@ -261,7 +261,7 @@ Settings → Deploy Hooks has a debug console (toggle button bottom-right) that 
 
 ### Audit log
 
-Every hook run writes an `operation: deploy_hook` entry to the audit log with status `success`/`failure` plus the hook name, exit code, and duration. Visible via the Activity tab and `/api/audit`.
+Every hook run writes an `operation: deploy_hook` entry to the audit log with status `success`/`failure` plus the hook name, exit code, and duration. Visible via the Activity tab, and over the API as `GET /api/web/audit-logs`; `GET /api/audit/export` and `GET /api/audit/verify` serve the signed export and the hash-chain check.
 
 ### Common failures
 

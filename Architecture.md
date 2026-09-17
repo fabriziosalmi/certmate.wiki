@@ -231,7 +231,7 @@ All settings are stored in `data/settings.json`:
 |--------|----------|---------|
 | GET | `/api/health` | Health check |
 | GET | `/api/certificates` | List all certificates |
-| POST | `/api/certificates` | Create new certificate |
+| POST | `/api/certificates/create` | Create new certificate |
 | GET | `/api/certificates/{domain}` | Get certificate info |
 | POST | `/api/certificates/{domain}/renew` | Renew certificate |
 | GET | `/api/certificates/{domain}/download` | Download as ZIP |

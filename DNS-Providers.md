@@ -425,13 +425,17 @@ CertMate supports multiple accounts per DNS provider for enterprise environments
 
 ### Adding Multiple Accounts
 
+The endpoint is `/api/dns/<provider>/accounts`. All of these require the
+**admin** role.
+
 ```bash
-# Add production account
-curl -X POST http://localhost:8000/api/settings/dns-providers/cloudflare/accounts \
+# Add production account, and make it the default in the same request
+curl -X POST http://localhost:8000/api/dns/cloudflare/accounts \
   -H "Authorization: Bearer YOUR_API_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
     "account_id": "production",
+    "set_as_default": true,
     "config": {
       "name": "Production Environment",
       "description": "Main production Cloudflare account",
@@ -440,7 +444,7 @@ curl -X POST http://localhost:8000/api/settings/dns-providers/cloudflare/account
   }'
 
 # Add staging account
-curl -X POST http://localhost:8000/api/settings/dns-providers/cloudflare/accounts \
+curl -X POST http://localhost:8000/api/dns/cloudflare/accounts \
   -H "Authorization: Bearer YOUR_API_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -451,36 +455,45 @@ curl -X POST http://localhost:8000/api/settings/dns-providers/cloudflare/account
       "api_token": "cloudflare_staging_token"
     }
   }'
-
-# Set production as default
-curl -X PUT http://localhost:8000/api/settings/dns-providers/cloudflare/default-account \
-  -H "Authorization: Bearer YOUR_API_TOKEN" \
-  -H "Content-Type: application/json" \
-  -d '{"account_id": "production"}'
 ```
+
+There is no separate endpoint for choosing the default account. `set_as_default`
+travels in the body of the create or the update, which is why the two commands
+above are all you need.
 
 ### Managing Accounts
 
 ```bash
 # List all accounts for a provider
-curl -X GET http://localhost:8000/api/settings/dns-providers/cloudflare/accounts \
+curl -X GET http://localhost:8000/api/dns/cloudflare/accounts \
   -H "Authorization: Bearer YOUR_API_TOKEN"
 
-# Update an account
-curl -X PUT http://localhost:8000/api/settings/dns-providers/cloudflare/accounts/staging \
+# Update an account. Note the shape: on PUT the fields are top level, not
+# wrapped in "config" the way they are on POST.
+curl -X PUT http://localhost:8000/api/dns/cloudflare/accounts/staging \
   -H "Authorization: Bearer YOUR_API_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
-    "config": {
-      "name": "Staging & Testing",
-      "api_token": "new_staging_token"
-    }
+    "name": "Staging & Testing",
+    "api_token": "new_staging_token"
   }'
 
+# Promote an existing account to default
+curl -X PUT http://localhost:8000/api/dns/cloudflare/accounts/production \
+  -H "Authorization: Bearer YOUR_API_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"set_as_default": true}'
+
 # Delete an account
-curl -X DELETE http://localhost:8000/api/settings/dns-providers/cloudflare/accounts/old-account \
+curl -X DELETE http://localhost:8000/api/dns/cloudflare/accounts/old-account \
   -H "Authorization: Bearer YOUR_API_TOKEN"
 ```
+
+A PUT **merges** into the stored account rather than replacing it, so a field
+you leave out keeps its value. A field sent as the literal `********` is also
+left alone: that is the masked placeholder the dashboard sends back for a
+secret it never received, and treating it as a value would overwrite the real
+credential with asterisks.
 
 ### Multi-Account Configuration Structure
 

@@ -149,7 +149,7 @@ python3 test_all_endpoints.py --public-only
 | **Settings** | `GET /api/settings`, `GET /api/settings/dns-providers`, `POST /api/settings` |
 | **Certificates** | `GET /api/certificates`, `POST /api/certificates/create`, download, renew |
 | **Cache** | `GET /api/cache/stats`, `POST /api/cache/clear` |
-| **Backup** | `GET /api/backups`, `POST /api/backups/create`, `POST /api/backups/cleanup` |
+| **Backup** | `GET /api/backups`, `POST /api/backups/create`, `POST /api/backups/restore/<type>`, `DELETE /api/backups/delete/<type>/<file>` |
 | **Web Interface** | `/`, `/settings`, `/help`, `/docs/`, `/api/swagger.json` |
 
 ### Expected Status Codes
@@ -208,7 +208,7 @@ def test_with_mock_data(mock_certificate_data):
 def test_external_api(mock_get, client):
     """Test external API call."""
     mock_get.return_value.json.return_value = {'status': 'success'}
-    response = client.post('/api/certificate/request')
+    response = client.post('/api/certificates/create')
     assert response.status_code == 200
 ```
 
